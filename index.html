@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Imobiliária premium com imóveis selecionados, fotos e experiência de venda">
+    <title>ImobiliáriaWal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">ImobiliáriaWal</div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#imoveis">Imóveis</a></li>
+                <li><a href="#broker">Área do Corretor</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <span class="badge">Imóveis premium • Venda e locação</span>
+            <h1>Seu imóvel merece destaque e uma experiência que vende.</h1>
+            <p>Apresentamos propriedades selecionadas com fotos, detalhes completos e uma apresentação profissional para atrair compradores.</p>
+            <div class="hero-actions">
+                <a href="#imoveis" class="btn btn-primary">Ver imóveis</a>
+                <a href="#contato" class="btn btn-secondary">Falar com a equipe</a>
+            </div>
+        </div>
+
+        <div class="hero-carousel">
+            <div class="carousel-track" id="carouselTrack"></div>
+            <div class="carousel-controls">
+                <button type="button" id="prevSlide" aria-label="Slide anterior">‹</button>
+                <button type="button" id="nextSlide" aria-label="Próximo slide">›</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="stat-card">
+            <strong>+150</strong>
+            <span>imóveis atendidos</span>
+        </div>
+        <div class="stat-card">
+            <strong>98%</strong>
+            <span>clientes satisfeitos</span>
+        </div>
+        <div class="stat-card">
+            <strong>24h</strong>
+            <span>para retorno</span>
+        </div>
+    </section>
+
+    <section id="broker" class="broker-section">
+        <div class="section-title">
+            <h2>Área do Corretor</h2>
+            <p>Faça login para cadastrar imóveis, adicionar fotos, descrição e enviar tudo para o site.</p>
+        </div>
+
+        <div class="broker-intro">
+            <h3>Como funciona</h3>
+            <ol>
+                <li>Entre com seu e-mail e senha.</li>
+                <li>Preencha os dados do imóvel.</li>
+                <li>O imóvel aparece automaticamente na página inicial.</li>
+            </ol>
+        </div>
+
+        <div id="brokerStatus" class="broker-status" role="status">Acesso restrito à área do corretor.</div>
+
+        <div id="brokerAuth" class="broker-auth-card">
+            <form id="brokerLoginForm" class="broker-form">
+                <input type="email" name="email" placeholder="E-mail do corretor" required>
+                <input type="password" name="password" placeholder="Senha" required>
+                <button type="submit">Entrar na área</button>
+            </form>
+            <p class="broker-hint">Acesso exclusivo para o corretor autorizado.</p>
+        </div>
+
+        <div id="brokerPanel" class="broker-panel hidden">
+            <div class="broker-panel-header">
+                <h3>Painel do corretor</h3>
+                <button id="logoutBroker" type="button" class="logout-btn">Sair</button>
+            </div>
+
+            <form id="brokerPropertyForm" class="property-form">
+                <input type="text" name="titulo" placeholder="Título do imóvel" required>
+                <input type="text" name="local" placeholder="Cidade ou bairro" required>
+                <input type="text" name="preco" placeholder="Preço" required>
+                <input type="text" name="area" placeholder="Área (m²)" required>
+                <input type="number" name="quartos" placeholder="Quartos" required>
+                <input type="number" name="banheiros" placeholder="Banheiros" required>
+                <input type="number" name="vaga" placeholder="Vagas" required>
+                <textarea name="descricao" placeholder="Descrição completa do imóvel" rows="3" required></textarea>
+                <input type="file" name="fotos" accept="image/*" multiple>
+                <textarea name="imagens" placeholder="Ou cole URLs das fotos, uma por linha ou separadas por vírgula" rows="3"></textarea>
+                <button type="submit">Salvar imóvel no site</button>
+            </form>
+
+            <div id="brokerPropertiesList" class="broker-properties-list"></div>
+        </div>
+    </section>
+
+    <section id="imoveis" class="imoveis-section">
+        <div class="section-title">
+            <h2>Imóveis em Destaque</h2>
+            <p>Propriedades selecionadas com excelente localização, conforto e visual impressionante.</p>
+        </div>
+
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Busque por cidade, bairro ou tipo de imóvel">
+            <button onclick="buscarImoveis()">Buscar</button>
+        </div>
+
+        <div class="grid-imoveis" id="gridImoveis"></div>
+    </section>
+
+    <section class="benefits">
+        <div class="benefit-card">
+            <h3>Fotos profissionais</h3>
+            <p>Imóveis apresentados com uma estética que encanta e gera desejo de visita.</p>
+        </div>
+        <div class="benefit-card">
+            <h3>Informações completas</h3>
+            <p>Preço, área, quartos, banheiros e descrição objetiva para facilitar a decisão.</p>
+        </div>
+        <div class="benefit-card">
+            <h3>Estratégia de venda</h3>
+            <p>Layout pensado para vender com mais confiança, clareza e impacto visual.</p>
+        </div>
+    </section>
+
+    <section id="contato" class="contato-section">
+        <div class="section-title">
+            <h2>Fale com a nossa equipe</h2>
+            <p>Receba atendimento rápido e personalizado para sua próxima compra ou venda.</p>
+        </div>
+
+        <form id="contactForm" class="contact-form">
+            <input type="text" name="nome" placeholder="Seu Nome" required>
+            <input type="email" name="email" placeholder="Seu E-mail" required>
+            <textarea name="mensagem" placeholder="Mensagem" rows="5" required></textarea>
+            <button type="submit">Enviar Mensagem</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 ImobiliáriaWal. Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
